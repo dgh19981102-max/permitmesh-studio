@@ -1,0 +1,84 @@
+{
+  "brand": "PermitMesh SolarQuote Studio",
+  "networks": [
+    {
+      "name": "solarquote_studio",
+      "front_man": "solar_permit_assistant",
+      "hocon": "./solarquote_studio.network.json",
+      "description": "Configure residential solar PV + BESS systems, render live electrical Single-Line Diagrams (SLD), run zero-PII cross-site NEC 2020/2023/2026 & NFPA 855 audits via the linked AHJ Code Oracle, and lock permit packages.",
+      "tags": [
+        "agentified-website",
+        "solar-cad",
+        "single-line-diagram",
+        "nec-2026"
+      ],
+      "sample_queries": [
+        "Check my current Austin, TX system against the AHJ Code Oracle for NEC 705.12 busbar or NFPA 855 redlines.",
+        "Fix the 120% busbar overload by enabling NEC 705.13 UL 3141 PCS limiting at 32A and redraw the live SLD.",
+        "Load the Denver NEC 2026 supply-side tap preset and audit it with the AHJ Code Oracle.",
+        "Lock this permit package as projectRef JOB-2026-108 for SunCraft Solar LLC.",
+        "Can you stamp this planset with a PE license and pay my city permit fee?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://dgh19981102-max.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the PermitMesh AHJ Code Oracle in allowed_peers, after the visitor agrees on the consent card, with anonymized technical specs only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "solarquote_studio",
+    "front_man": "solar_permit_assistant",
+    "available": false,
+    "reason": "This is a static open agentic bundle; site actions and cross-site audits run directly in the visitor browser."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "solarquote_studio",
+        "front_man": "solar_permit_assistant",
+        "aliases": [
+          "solarquote_studio",
+          "solar_permit_assistant"
+        ],
+        "url": "solarquote_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "configure_system",
+      "record_ahj_findings",
+      "finalize_permit_package"
+    ]
+  }
+}

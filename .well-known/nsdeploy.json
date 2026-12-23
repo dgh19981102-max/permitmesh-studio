@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "solarquote_studio",
+      "front_man": "solar_permit_assistant",
+      "aliases": [
+        "solarquote_studio",
+        "solar_permit_assistant"
+      ],
+      "url": "solarquote_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

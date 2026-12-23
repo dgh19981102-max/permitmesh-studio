@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "solarquote_studio"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

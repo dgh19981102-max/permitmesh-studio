@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "solarquote_studio",
+  "front_man": "solar_permit_assistant",
+  "available": false,
+  "reason": "This is a static open agentic bundle; site actions and cross-site audits run directly in the visitor browser."
+}

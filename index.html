@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PermitMesh · SolarQuote Studio (Live SLD &amp; Open Agentic AHJ Permitting)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="favicon.svg" alt="PermitMesh logo" />
+        <div class="brand">
+          Permit<span>Mesh</span> · SolarQuote Studio
+          <span class="brand-sub">Installer Engineering Workbench · Site 1 of 2</span>
+        </div>
+      </div>
+      <span class="pill">OPEN AGENTIC WEB · ZERO-PII CROSS-ORIGIN SLD</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="trust-strip" aria-label="Open Agentic Web Cross-Origin Architecture">
+      <div class="trust-node"><span class="trust-dot blue"></span> Site 1: SolarQuote Studio (Your Browser)</div>
+      <div class="trust-pipe">🔐 Anonymized Electrical Specs Only · 🛡️ Visitor Consent Card</div>
+      <div class="trust-node"><span class="trust-dot gold"></span> Site 2: Independent AHJ Code Oracle</div>
+    </div>
+
+    <section class="hero-bar">
+      <h1>Residential Solar PV + BESS Configurator &amp; Live Electrical SLD</h1>
+      <p>
+        Resolve late-2026 US solar permitting bottlenecks (NEC 2020/2023/2026 fragmentation, 120% busbar overloads, UL 3141 PCS soft-limiting, NFPA 855 garage fire caps, and reinstated NEC 2026 705.11(C)(1) tap-length limits) via browser-native cross-origin agent collaboration.
+      </p>
+      <div class="preset-row">
+        <button class="preset-btn active" type="button" data-preset="austin_busbar_trap">
+          <span class="preset-tag">NEC 705.12 / 705.13</span>
+          <strong>Austin, TX · 120% Busbar Overload</strong>
+          <small>Save $3,800 MPU using UL 3141 PCS at 32A</small>
+        </button>
+        <button class="preset-btn" type="button" data-preset="denver_2026_tap_trap">
+          <span class="preset-tag">NEC 2026 NEW RULE</span>
+          <strong>Denver, CO · 15-ft Supply-Side Tap</strong>
+          <small>Triggers 705.11(C)(1) 10-ft cap &amp; 702.7(B) placard</small>
+        </button>
+        <button class="preset-btn" type="button" data-preset="sandiego_bess_fire_trap">
+          <span class="preset-tag">NFPA 855 · UL 9540A</span>
+          <strong>San Diego, CA · 45 kWh Garage Trap</strong>
+          <small>Exceeds 40 kWh cap, 3-ft clearance &amp; bollard rule</small>
+        </button>
+      </div>
+    </section>
+
+    <div id="kpi-strip" class="kpi-strip"></div>
+
+    <div class="workspace">
+      <section class="card">
+        <h2>System &amp; Electrical Parameters</h2>
+        <form id="studio-form">
+          <div class="form-grid">
+            <div class="full">
+              <label for="s-jurisdiction">Target AHJ Jurisdiction</label>
+              <select id="s-jurisdiction">
+                <option value="austin_tx">Austin, TX (Austin Energy · NEC 2023)</option>
+                <option value="denver_co">Denver, CO (Xcel · NEC 2026 Early Adopter)</option>
+                <option value="san_diego_ca">San Diego, CA (SDG&amp;E · NEM 3.0 / UL 9540A)</option>
+                <option value="phoenix_az">Phoenix, AZ (APS/SRP · 118°F Heat)</option>
+                <option value="tampa_fl">Tampa, FL (TECO · Legacy NEC 2020)</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="s-panel">PV Module</label>
+              <select id="s-panel"></select>
+            </div>
+            <div>
+              <label for="s-panel-count">Module Count</label>
+              <input id="s-panel-count" type="number" min="4" max="60" value="24" />
+            </div>
+            <div>
+              <label for="s-bess-units">BESS Units</label>
+              <input id="s-bess-units" type="number" min="0" max="6" value="1" />
+            </div>
+            <div class="full">
+              <label for="s-kit">Inverter / BESS Kit</label>
+              <select id="s-kit"></select>
+            </div>
+            <div>
+              <label for="s-busbar">Main Busbar (A)</label>
+              <input id="s-busbar" type="number" min="100" max="400" value="200" />
+            </div>
+            <div>
+              <label for="s-main-breaker">Main Breaker (A)</label>
+              <input id="s-main-breaker" type="number" min="100" max="400" value="200" />
+            </div>
+            <div>
+              <label for="s-interconn">Interconnection</label>
+              <select id="s-interconn">
+                <option value="load_side">Load-Side Breaker</option>
+                <option value="supply_side_tap">Supply-Side Tap</option>
+              </select>
+            </div>
+            <div>
+              <label for="s-tap-len">Tap Length (ft)</label>
+              <input id="s-tap-len" type="number" min="1" max="50" value="6" />
+            </div>
+            <div>
+              <label for="s-pcs-amps">PCS Limit (A)</label>
+              <input id="s-pcs-amps" type="number" min="10" max="100" value="32" />
+            </div>
+            <div>
+              <label for="s-bess-loc">BESS Location</label>
+              <select id="s-bess-loc">
+                <option value="garage">Attached Garage</option>
+                <option value="exterior">Exterior Wall</option>
+              </select>
+            </div>
+            <div>
+              <label for="s-clearance">Opening Clearance (ft)</label>
+              <input id="s-clearance" type="number" step="0.5" min="0" max="30" value="3.5" />
+            </div>
+            <div class="full">
+              <label class="check-row"><input id="s-pcs" type="checkbox" /> Enable NEC 705.13 UL 3141 PCS Limit</label>
+              <label class="check-row"><input id="s-bollard" type="checkbox" checked /> Include Garage Vehicle Impact Bollard</label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div>
+        <section class="card">
+          <div class="sld-head">
+            <h2 style="margin:0">Live Electrical Single-Line Diagram (Sheet E-1)</h2>
+            <button id="download-svg-btn" class="btn" type="button">⬇ Export CAD SVG</button>
+          </div>
+          <div id="sld-canvas"></div>
+        </section>
+
+        <section class="card">
+          <h2>Cross-Site AHJ Code Oracle Audit &amp; Mandatory Placards</h2>
+          <div id="ahj-panel"></div>
+        </section>
+
+        <section class="card">
+          <h2>Lock Immutable Permit Planset Package</h2>
+          <form id="finalize-form" class="form-grid">
+            <div>
+              <label for="f-proj-ref">Internal Job Reference (No Homeowner PII)</label>
+              <input id="f-proj-ref" type="text" placeholder="JOB-2026-108" required />
+            </div>
+            <div>
+              <label for="f-installer-org">Installer / EPC Company</label>
+              <input id="f-installer-org" type="text" placeholder="SunCraft Solar LLC" required />
+            </div>
+            <div class="full">
+              <button class="btn" type="submit">Lock Permit Package</button>
+              <div id="finalize-msg"></div>
+            </div>
+          </form>
+          <div id="packages-list" style="margin-top:12px"></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PermitMesh SolarQuote Studio</h2>
+      <p>Configure hardware, redraw the live SLD, run a cross-origin compliance audit with the independent PermitMesh AHJ Code Oracle, or lock your permit planset package.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Cross-site AHJ checks show a consent card first and send only anonymized electrical parameters. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still configure designs and export SVGs directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
